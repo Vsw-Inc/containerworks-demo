@@ -113,6 +113,35 @@
 </style>
 </head>
 <body>
+<!-- VSW password gate (vsw2026) -->
+<div id="vswgate" style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#2b2320,#3a2f28);font-family:system-ui,'Noto Sans JP',sans-serif;">
+  <div style="width:100%;max-width:360px;background:#fff;border-radius:20px;padding:36px 30px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);">
+    <div style="font-size:38px;margin-bottom:8px;line-height:1;">&#128274;</div>
+    <h1 style="font-size:20px;margin:0 0 4px;color:#2b2320;font-weight:700;">閲覧にはパスワードが必要です</h1>
+    <p style="font-size:13px;color:#8a7a6e;margin:0 0 22px;">Password required</p>
+    <form id="vswgate-form">
+      <input id="vswgate-pw" type="password" placeholder="Password" autocomplete="current-password" autofocus style="width:100%;padding:13px 15px;font-size:16px;border:1.5px solid rgba(26,22,19,.15);border-radius:12px;text-align:center;letter-spacing:.15em;outline:none;box-sizing:border-box;">
+      <button type="submit" style="width:100%;margin-top:13px;padding:13px;font-size:15px;font-weight:700;color:#fff;background:#e63946;border:none;border-radius:999px;cursor:pointer;">ログイン</button>
+      <div id="vswgate-err" style="color:#e63946;font-size:13px;font-weight:700;margin-top:11px;min-height:18px;"></div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var PW="vsw2026",KEY="vsw_gate_ok";
+  var g=document.getElementById('vswgate');
+  function unlock(){ g.parentNode.removeChild(g); }
+  try{ if(sessionStorage.getItem(KEY)==='1'){ unlock(); return; } }catch(e){}
+  document.getElementById('vswgate-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=document.getElementById('vswgate-pw').value;
+    if(v===PW){ try{sessionStorage.setItem(KEY,'1');}catch(e){} unlock(); }
+    else{ document.getElementById('vswgate-err').textContent='パスワードが違います'; var p=document.getElementById('vswgate-pw'); p.value=''; p.focus(); }
+  });
+})();
+</script>
+<!-- /VSW password gate -->
+
 <!-- 簡易入場ゲート（Vsw）：コードはSHA-256で照合。cw_gate_okで両ページ共通・端末記憶 -->
 <div id="vswGate" style="position:fixed;inset:0;z-index:2147483647;background:#15120d;display:flex;align-items:center;justify-content:center;font-family:-apple-system,'Hiragino Kaku Gothic ProN',system-ui,sans-serif;color:#f3efe8">
   <div style="width:min(90vw,340px);text-align:center;padding:0 20px">
